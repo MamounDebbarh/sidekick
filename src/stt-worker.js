@@ -1,3 +1,4 @@
+// GPL-3.0-only with an additional permission: see LICENSE-EXCEPTION.
 // Speech to text in its own process. Two channels share one speech model.
 // In:  {type:'init', model, vad, options} {type:'pcm', ch, pcm} {type:'flush', id} {type:'reset'}
 //      {type:'auto', on, model, confidence, longPauseMs} watches when Them stops speaking

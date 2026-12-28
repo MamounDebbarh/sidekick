@@ -1,3 +1,4 @@
+// GPL-3.0-only with an additional permission: see LICENSE-EXCEPTION.
 // Lists every spoken part with a stable name: node test/dialogue_parts.js > parts.json
 const { createHash } = require('crypto'); const { CALLS } = require('./dialogues');
 const name = (voice, text) => createHash('sha1').update(voice + text).digest('hex').slice(0, 16);

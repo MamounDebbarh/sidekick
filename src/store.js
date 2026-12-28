@@ -1,3 +1,4 @@
+// GPL-3.0-only with an additional permission: see LICENSE-EXCEPTION.
 // Everything personal lives in one local folder, outside the repo and outside Documents, which OneDrive can sync.
 const fs = require('fs'); const os = require('os'); const path = require('path');
 const { DEFAULTS: AUTO } = require('./auto');
@@ -7,7 +8,7 @@ const DEFAULTS = {
   answerModel: 'claude-haiku-5-5',
   effort: 'low',
   thinking: false,
-  useApiKey: false,
+  useApiKey: true, // false: the Claude Code login of this PC, for personal use only
   speechModel: 'cohere-transcribe-2.0-nano-Q8_0.gguf',
   hotkeys: { answer: 'Control+Shift+1', next: 'Control+Shift+2', type: 'Control+Shift+3', toggle: 'Control+Shift+4', auto: 'Control+Shift+5', through: 'Control+Shift+6' },
   autoAnswer: false,
@@ -28,7 +29,10 @@ function load() {
       fs.copyFileSync(FILE, FILE + '.broken'); // keep it, do not lose the user's text
     }
   }
-  return { ...DEFAULTS, ...saved, hotkeys: { ...DEFAULTS.hotkeys, ...saved.hotkeys }, auto: { ...AUTO, ...saved.auto } };
+  const s = { ...DEFAULTS, ...saved, hotkeys: { ...DEFAULTS.hotkeys, ...saved.hotkeys }, auto: { ...AUTO, ...saved.auto } };
+  // Sidekick always saves all settings, so a saved file without useApiKey is from a time when the login was the default.
+  if ('callType' in saved && !('useApiKey' in saved)) s.useApiKey = false;
+  return s;
 }
 function save(s) {
   fs.writeFileSync(FILE + '.tmp', JSON.stringify(s, null, 2));

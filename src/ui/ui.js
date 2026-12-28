@@ -1,3 +1,4 @@
+// GPL-3.0-only with an additional permission: see LICENSE-EXCEPTION.
 const $ = (id) => document.getElementById(id);
 const { invoke } = window.api;
 let S; let live = false; let current = 0; let text = '';
@@ -44,10 +45,11 @@ async function render(state) {
   const d = await devices();
   group('mics', [['', `Windows default (${d.defMic})`], ...d.mics.map((m) => [m.label, m.label])], s.micLabel, (micLabel) => set({ micLabel }));
   $('out').textContent = `Everything that plays on: ${d.out}`;
-  $('start').disabled = !S.sttReady; $('start').textContent = S.sttReady ? 'Start call' : 'Loading speech model...';
+  $('start').disabled = !S.sttReady || !!S.keyProblem; $('start').textContent = S.keyProblem ? 'No API key' : S.sttReady ? 'Start call' : 'Loading speech model...';
   const h = s.hotkeys;
   $('keys').textContent = `${pretty(h.answer)} answer · ${pretty(h.next)} what to ask next · ${pretty(h.type)} type · ${pretty(h.toggle)} hide or show · ${pretty(h.auto)} automatic answers · ${pretty(h.through)} click-through`;
   if (S.failedKeys.length) notice(`Another program already uses: ${S.failedKeys.map(pretty).join(', ')}. Change them in settings.json.`, false, 0);
+  if (S.keyProblem) notice(S.keyProblem, true, 0);
 }
 function showAuto(on) {
   S.settings.autoAnswer = on; $('auto').textContent = on ? 'Auto on' : 'Auto off'; $('auto').className = on ? 'on' : '';

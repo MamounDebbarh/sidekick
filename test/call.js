@@ -1,3 +1,4 @@
+// GPL-3.0-only with an additional permission: see LICENSE-EXCEPTION.
 // A full test call on the real app: sound on both channels, real hotkeys, real answers.
 const { launch, run, sleep, play, hotkey, foreground } = require('./drive'); const path = require('path'); const fs = require('fs'); const os = require('os');
 const dir = path.join(__dirname, '../data/test'); fs.mkdirSync(dir, { recursive: true });

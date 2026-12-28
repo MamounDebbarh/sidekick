@@ -1,3 +1,4 @@
+// GPL-3.0-only with an additional permission: see LICENSE-EXCEPTION.
 // Writes one French phone clip from the benchmark set as a quiet 16 kHz wav.
 const fs = require('fs'); const path = require('path'); const { wav } = require('../bench/stt');
 module.exports = (out) => {

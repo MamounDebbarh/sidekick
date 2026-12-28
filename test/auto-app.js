@@ -1,3 +1,4 @@
+// GPL-3.0-only with an additional permission: see LICENSE-EXCEPTION.
 // The real app with scripted sound, without any audible sound, mouse move or normal key: automatic answers, manual priority, click-through.
 // node test/auto-app.js <data folder>    needs the voices, as test/auto.js. Uses the keys F13 to F18 and the second screen if there is one.
 const { launch, sleep, run, foreground, ELECTRON, ROOT } = require('./drive'); const path = require('path'); const fs = require('fs'); const os = require('os'); const koffi = require('koffi');

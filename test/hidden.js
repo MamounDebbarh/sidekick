@@ -1,3 +1,4 @@
+// GPL-3.0-only with an additional permission: see LICENSE-EXCEPTION.
 // Proves that a real screen capture does not contain the window, with an unprotected control.
 const { launch, windows, run, sleep, ELECTRON, hotkey, foreground } = require('./drive'); const path = require('path'); const fs = require('fs'); const os = require('os');
 (async () => {

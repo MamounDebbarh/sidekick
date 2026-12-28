@@ -1,3 +1,4 @@
+// GPL-3.0-only with an additional permission: see LICENSE-EXCEPTION.
 // Shows exactly what would be sent to the model. A local dummy server receives it; nothing is forwarded, headers are ignored.
 const http = require('http'); const { AnswerEngine } = require('../src/answers');
 const srv = http.createServer((q, r) => { let b = ''; q.on('data', (d) => { b += d; }); q.on('end', () => {

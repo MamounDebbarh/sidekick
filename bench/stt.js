@@ -1,3 +1,4 @@
+// GPL-3.0-only with an additional permission: see LICENSE-EXCEPTION.
 // Compares speech models on this PC: word error rate and time per clip.
 // Usage: node bench/stt.js <model.gguf> [auto|hint|auto-clean|hint-clean] [vulkan|cpu] [clipsPerSet]
 const fs = require('fs'); const path = require('path');

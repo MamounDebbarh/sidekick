@@ -1,3 +1,4 @@
+// GPL-3.0-only with an additional permission: see LICENSE-EXCEPTION.
 // Downloads the speech models into models/. Skips files that are complete.
 const fs = require('fs'); const path = require('path'); const { Readable } = require('stream'); const { pipeline } = require('stream/promises');
 const H = 'https://huggingface.co/handy-computer';

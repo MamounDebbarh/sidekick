@@ -1,3 +1,4 @@
+// GPL-3.0-only with an additional permission: see LICENSE-EXCEPTION.
 // Kills the speech process and the Claude process during a call; both must come back. Also: real microphone, drag.
 const { launch, sleep, hotkey, run, foreground } = require('./drive'); const path = require('path'); const fs = require('fs'); const os = require('os'); const koffi = require('koffi');
 (async () => {

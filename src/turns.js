@@ -1,3 +1,4 @@
+// GPL-3.0-only with an additional permission: see LICENSE-EXCEPTION.
 // Decides when the other person may have finished speaking. Works on the same 32 ms frames as the segmenter.
 // onPause(audio, stage) is asked after a short and a normal silence; it answers with the probability that the turn is over.
 // After a long silence the turn counts as over in any case.

@@ -1,3 +1,4 @@
+// GPL-3.0-only with an additional permission: see LICENSE-EXCEPTION.
 // Starts the real app with a separate data folder and drives it through the DevTools protocol.
 const { spawn, execFile } = require('child_process'); const path = require('path'); const fs = require('fs'); const os = require('os');
 const koffi = require('koffi'); const ROOT = path.join(__dirname, '..'); const ELECTRON = path.join(ROOT, 'node_modules/electron/dist/electron.exe');
@@ -24,6 +25,8 @@ function windows(pids) {
 function hotkey(digit) { for (const k of [0x11, 0x10, 0x30 + digit]) f.key(k, 0, 0, 0); for (const k of [0x30 + digit, 0x10, 0x11]) f.key(k, 0, 2, 0); }
 async function launch({ args = [], home }) {
   fs.mkdirSync(home, { recursive: true });
+  const file = path.join(home, 'settings.json');
+  fs.writeFileSync(file, JSON.stringify({ useApiKey: false, ...(fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {}) }));
   const port = 9300 + Math.floor(Math.random() * 500);
   const env = { ...process.env, SIDEKICK_HOME: home };
   const child = spawn(ELECTRON, [ROOT, `--remote-debugging-port=${port}`, ...args], { env, stdio: ['ignore', 'pipe', 'pipe'] });

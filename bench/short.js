@@ -1,3 +1,4 @@
+// GPL-3.0-only with an additional permission: see LICENSE-EXCEPTION.
 // Robustness on short live-style cuts, silence and noise. Agreement = the cut's words that appear in the reference, in order.
 const { wav, norm, dist, sets } = require('./stt');
 (async () => {

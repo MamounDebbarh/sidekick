@@ -1,3 +1,4 @@
+// GPL-3.0-only with an additional permission: see LICENSE-EXCEPTION.
 // Turns a stream of 32 ms frames with speech probabilities into speech segments.
 const PRE = 10;          // 320 ms kept from before the speech starts
 const END = 18;          // 580 ms of silence ends a segment

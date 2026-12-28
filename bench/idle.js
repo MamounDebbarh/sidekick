@@ -1,3 +1,4 @@
+// GPL-3.0-only with an additional permission: see LICENSE-EXCEPTION.
 // Latency after a pause. Usage: node bench/idle.js <pauseSeconds> <repeats>
 const { AnswerEngine } = require('../src/answers');
 const gap = +process.argv[2]; const reps = +process.argv[3]; const Q = ['What is a mutex?', 'What is CORS?', 'What is tail latency?', 'What is Docker?', 'What is idempotency?', 'What is a B-tree?'];

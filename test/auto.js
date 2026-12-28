@@ -1,3 +1,4 @@
+// GPL-3.0-only with an additional permission: see LICENSE-EXCEPTION.
 // Automatic answers against scripted calls, in real time, with the real speech worker and the real Claude login.
 // node test/auto.js <data folder> <tune|check|all> [model] [key=value ...]     needs the voices (see README)
 const { fork } = require('child_process'); const fs = require('fs'); const path = require('path');

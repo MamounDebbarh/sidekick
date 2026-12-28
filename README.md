@@ -4,7 +4,7 @@ A private call assistant for one person, on a Windows 11 PC. It listens to a cal
 
 ## Start
 
-Install [Node.js](https://nodejs.org) 22 or later. You also need an Anthropic API key: see [Claude access](#claude-access). Double-click `Sidekick.cmd` in this folder. The first start downloads about 1.3 GB of speech models.
+Install [Node.js](https://nodejs.org) 22 or later. You also need an Anthropic API key: see [Claude access](#claude-access). Set the key first. Then double-click `Sidekick.cmd` in this folder. The first start downloads about 1.3 GB of speech models.
 
 1. Fill in "Who I am" and choose your resume. You do this once.
 2. Choose the call type. Add a file about this call if you have one.
@@ -79,7 +79,7 @@ The dot at the top left is green when Windows confirms that the window is hidden
 ## What leaves this PC
 
 - Sound: nothing. The speech model runs on this PC.
-- When a call starts: "Who I am", the resume and the call file go to Claude, through Claude Code. With a Claude login, Claude Code also adds your login email and the date.
+- When a call starts: "Who I am", the resume and the call file go to Claude, through Claude Code. If you use a Claude login, Claude Code also adds your login email and the date.
 - When you ask: the new call text goes to Claude too.
 - With automatic answers on: the call text goes to Claude each time Them stops speaking and the words are not only a filler. This uses a second Claude session.
 - Claude has no tools and cannot open your files. The usage counts against your Claude plan or API key.
@@ -88,15 +88,18 @@ Rules about recording or writing down calls differ by country. Check yours.
 
 ## Claude access
 
-**If you are not the author, use your own Anthropic API key.** Do these steps:
+Sidekick uses your own Anthropic API key by default. Do these steps:
 
-1. Set the Windows variable `ANTHROPIC_API_KEY` to your key.
-2. Set `"useApiKey": true` in `settings.json`.
-3. Never put a key in this folder.
+1. Make a key in the [Claude Console](https://platform.claude.com/).
+2. Set the Windows variable `ANTHROPIC_API_KEY` to your key.
+3. Quit Sidekick and start it again.
+4. Never put a key in this folder.
 
-**The API key route is not tested yet.** All tests used the Claude Code login of the author.
+Without a key, Sidekick shows "No API key" and does not start a call.
 
-By default, Sidekick uses the Claude Code login of the PC owner. That is for personal use only. Anthropic does not permit published apps to offer Claude.ai login to other people ([rules](https://code.claude.com/docs/en/legal-and-compliance)).
+**The API key route is not tested with a real key yet.** All tests with answers used the Claude Code login of the author.
+
+For your personal use only, you can use the Claude Code login of your PC: set `"useApiKey": false` in `settings.json`. A settings file that an older version saved without this value keeps the login. Anthropic does not permit published apps to offer Claude.ai login to other people ([rules](https://code.claude.com/docs/en/legal-and-compliance)).
 
 ## Measured (28 December 2026)
 
@@ -150,6 +153,8 @@ Accuracy is almost equal. Nano is the default because it is faster and smaller, 
 ## Licence
 
 Sidekick is free software under the GNU General Public License, version 3 only (GPL-3.0). See `LICENSE`. The parts below have their own licences.
+
+`LICENSE-EXCEPTION` gives an additional permission under section 7. Contributions carry the same permission.
 
 ## Third-party parts
 

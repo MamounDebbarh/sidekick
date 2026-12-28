@@ -1,3 +1,4 @@
+// GPL-3.0-only with an additional permission: see LICENSE-EXCEPTION.
 // Measures answer latency on the warm session. Fictional context only.
 // Usage: node bench/answers.js [model] [thinking]
 const { AnswerEngine } = require('../src/answers');

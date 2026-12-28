@@ -1,3 +1,4 @@
+// GPL-3.0-only with an additional permission: see LICENSE-EXCEPTION.
 // Only the decision (answer or stay quiet), without audio: fast check after a change of the instructions.
 // node test/auto-text.js <tune|check|all> [model] [repeats]
 const { AutoAnswer } = require('../src/auto'); const { AnswerEngine } = require('../src/answers'); const { CALLS, PROFILE } = require('./dialogues');

@@ -1,3 +1,4 @@
+// GPL-3.0-only with an additional permission: see LICENSE-EXCEPTION.
 // Latency on ambiguous requests (cut-off or off-topic questions). Usage: node bench/hard.js <thinking|off>
 const { AnswerEngine } = require('../src/answers');
 const T = ["Them: Bonjour. Je déménage le mois prochain, et je me demande s'il faut prévenir mon assurance ou si c'est automatique.", 'Them: We track all our deliveries in spreadsheets. Have you ever built something', 'Them: Okay. And what is the difference between a web', "Them: Bonjour. Je déménage le mois prochain, et je me demande", 'Them: So the thing is, last year we, well, you know how it goes.', 'Them: And if it was you, which one would you'];

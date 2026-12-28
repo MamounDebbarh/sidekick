@@ -1,3 +1,4 @@
+// GPL-3.0-only with an additional permission: see LICENSE-EXCEPTION.
 // What can the answer model see? It must not know tools, files, the login email or CLAUDE.md.
 const { AnswerEngine } = require('../src/answers');
 const e = new AnswerEngine({ model: 'claude-haiku-5-5', context: { callType: 'qa', whoAmI: 'I am Alex.' } });

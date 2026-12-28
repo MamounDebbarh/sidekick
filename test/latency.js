@@ -1,3 +1,4 @@
+// GPL-3.0-only with an additional permission: see LICENSE-EXCEPTION.
 // Hotkey pressed while the speaker is still talking: time for the last words, first token and full answer.
 const { launch, sleep, play, hotkey, run } = require('./drive'); const path = require('path'); const fs = require('fs'); const os = require('os');
 process.env.SIDEKICK_DEBUG = '1';

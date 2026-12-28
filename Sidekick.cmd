@@ -1,4 +1,5 @@
 @echo off
+rem GPL-3.0-only with an additional permission: see LICENSE-EXCEPTION.
 rem Starts Sidekick. The first start installs what is missing.
 cd /d "%~dp0"
 if not exist node_modules\transcribe-cpp call npm install || goto failed

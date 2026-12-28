@@ -1,4 +1,5 @@
-// One warm Claude session per call, through the Claude Code login on this PC.
+// GPL-3.0-only with an additional permission: see LICENSE-EXCEPTION.
+// One warm Claude session per call, with an API key or with the Claude Code login on this PC.
 const os = require('os');
 const fs = require('fs');
 const path = require('path');
@@ -23,6 +24,11 @@ function cleanEnv(useApiKey, thinking) {
   if (!thinking) env.CLAUDE_CODE_DISABLE_THINKING = '1';
   return env;
 }
+
+// Without a key, Claude Code would use the saved Claude login instead. So a call must not start then.
+const keyProblem = (useApiKey) => (useApiKey && !process.env.ANTHROPIC_API_KEY?.trim()
+  ? 'No API key. Set the Windows variable ANTHROPIC_API_KEY to your Anthropic API key. Then quit Sidekick and start it again. See "Claude access" in README.md.'
+  : '');
 
 // Pushable async iterable: the SDK reads user messages from it.
 function inbox() {
@@ -150,4 +156,4 @@ class AnswerEngine extends EventEmitter {
   }
 }
 
-module.exports = { AnswerEngine };
+module.exports = { AnswerEngine, keyProblem };

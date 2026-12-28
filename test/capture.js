@@ -1,3 +1,4 @@
+// GPL-3.0-only with an additional permission: see LICENSE-EXCEPTION.
 // A separate program that captures the screen as Meet or Zoom do. Saves only the given rectangle.
 // Usage: electron test/capture.js x y w h out.png [wgc]
 const { app, BrowserWindow, session, desktopCapturer, screen, ipcMain } = require('electron'); const fs = require('fs');

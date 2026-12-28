@@ -1,3 +1,4 @@
+# GPL-3.0-only with an additional permission: see LICENSE-EXCEPTION.
 # Makes the test voices (local model Kokoro, Apache 2.0). Usage: python -I dialogue_audio.py <parts.json> <outdir> <model.onnx> <voices.bin>
 import json, sys, os, numpy as np
 from kokoro_onnx import Kokoro

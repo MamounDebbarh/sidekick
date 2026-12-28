@@ -1,7 +1,8 @@
+// GPL-3.0-only with an additional permission: see LICENSE-EXCEPTION.
 const { app, BrowserWindow, ipcMain, globalShortcut, dialog, screen, session, utilityProcess, shell } = require('electron');
 const path = require('path'); const fs = require('fs');
 const store = require('./store'); const win32 = require('./win32');
-const { AnswerEngine } = require('./answers'); const { AutoAnswer } = require('./auto'); const { CALL_TYPES } = require('./prompt');
+const { AnswerEngine, keyProblem } = require('./answers'); const { AutoAnswer } = require('./auto'); const { CALL_TYPES } = require('./prompt');
 
 const ROOT = path.join(__dirname, '..');
 const MODELS = path.join(ROOT, 'models');
@@ -198,6 +199,8 @@ function setAuto(on) {
 
 // ---------- call ----------
 function startCall() {
+  const problem = keyProblem(settings.useApiKey);
+  if (problem) throw new Error(problem);
   const type = CALL_TYPES[settings.callType] ? settings.callType : 'qa';
   call = { type, lines: [], sent: 0, asks: new Map(), context: callContext, file: new store.CallFile(CALL_TYPES[type].label) };
   stt?.postMessage({ type: 'reset' });
@@ -223,7 +226,7 @@ async function quit() {
 const publicState = () => ({
   settings: { whoAmI: settings.whoAmI, resumeName: settings.resumeName, callType: settings.callType, micLabel: settings.micLabel, answerModel: settings.answerModel, speechModel: settings.speechModel, hotkeys: settings.hotkeys, autoAnswer: settings.autoAnswer },
   callTypes: Object.fromEntries(Object.entries(CALL_TYPES).map(([k, v]) => [k, v.label])),
-  speechModels: speechModels(), sttReady, contextName: callContext?.name || '', inCall: !!call, failedKeys, through,
+  speechModels: speechModels(), sttReady, contextName: callContext?.name || '', inCall: !!call, failedKeys, through, keyProblem: keyProblem(settings.useApiKey),
 });
 const EDITABLE = ['whoAmI', 'callType', 'micLabel', 'answerModel', 'speechModel'];
 async function pick(title, extensions) {

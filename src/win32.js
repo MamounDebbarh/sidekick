@@ -1,3 +1,4 @@
+// GPL-3.0-only with an additional permission: see LICENSE-EXCEPTION.
 // The few Windows calls Electron does not expose.
 const koffi = require('koffi');
 const u = koffi.load('user32.dll');

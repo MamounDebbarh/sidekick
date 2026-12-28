@@ -1,3 +1,4 @@
+// GPL-3.0-only with an additional permission: see LICENSE-EXCEPTION.
 // Sends 96 ms blocks of 16 kHz mono sound (3 x 512 samples).
 class Tap extends AudioWorkletProcessor {
   constructor() { super(); this.buf = new Float32Array(1536); this.n = 0; }

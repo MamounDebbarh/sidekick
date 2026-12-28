@@ -1,3 +1,4 @@
+// GPL-3.0-only with an additional permission: see LICENSE-EXCEPTION.
 // Builds the system prompt and the per-request instructions.
 
 const CALL_TYPES = {

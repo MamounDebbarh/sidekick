@@ -1,3 +1,4 @@
+// GPL-3.0-only with an additional permission: see LICENSE-EXCEPTION.
 // Automatic answers: listens to the ends of turns, asks Claude if an answer is useful, and shows it at a good moment.
 // Has its own Claude session, so the manual hotkeys are never slowed down.
 // Events: 'show' {id, quote, text, firstMs}, 'delta' {id, text}, 'done' {id, text}, 'status' {state, ...}, 'skip' {reason, quote}, 'lost' message

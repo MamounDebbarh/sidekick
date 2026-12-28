@@ -1,3 +1,4 @@
+// GPL-3.0-only with an additional permission: see LICENSE-EXCEPTION.
 // Scripted calls for the automatic answer test.
 // Each line: [who, expected, ...parts]. A number between parts is a pause in milliseconds inside the turn.
 // expected for Them: 'answer' or 'quiet'. For You: null. No answer may start before the last part has ended.
