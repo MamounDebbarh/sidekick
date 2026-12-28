@@ -1,0 +1,19 @@
+{
+  "name": "sidekick",
+  "version": "0.0.1",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "description": "Private call assistant (V0)",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.358",
+    "electron": "^45.8.2",
+    "koffi": "^3.5.1",
+    "mammoth": "^1.13.1",
+    "transcribe-cpp": "^0.6.0",
+    "unpdf": "^3.1.0"
+  }
+}

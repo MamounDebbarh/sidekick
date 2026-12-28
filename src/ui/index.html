@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'">
+<title>Sidekick</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<!-- Do not use <select>, title="" or alert(): they open separate windows that a screen share can see. -->
+<body>
+<header>
+  <span id="shield"></span><b id="name">Sidekick</b>
+  <span class="grow"></span>
+  <span id="meters" hidden>
+    <span class="m">You <i id="m-you"></i></span><span class="m">Them <i id="m-them"></i></span>
+  </span>
+  <button id="auto" hidden></button>
+  <button id="start" class="primary" disabled>Loading...</button>
+  <button id="end" hidden>End call</button>
+  <button id="hide">Hide</button>
+  <button id="quit">Quit</button>
+</header>
+<p id="through" hidden></p>
+<p id="notice" hidden></p>
+
+<main id="setup">
+  <label for="who">Who I am</label>
+  <textarea id="who" rows="3" placeholder="Your name, your work, what you sell or teach. Saved on this PC."></textarea>
+  <div class="row"><span class="k">Resume</span><button id="resume"></button><button id="resume-x" class="x">Remove</button></div>
+  <div class="row"><span class="k">This call</span><button id="ctx"></button><button id="ctx-x" class="x">Remove</button></div>
+  <div class="row"><span class="k">Call type</span><span id="types" class="group"></span></div>
+  <div class="row"><span class="k">Answers</span><span id="models" class="group"></span></div>
+  <div class="row"><span class="k">Automatic</span><span id="autos" class="group"></span></div>
+  <div class="row"><span class="k">Speech</span><span id="speech" class="group"></span></div>
+  <div class="row"><span class="k">Microphone</span><span id="mics" class="group"></span></div>
+  <div class="row"><span class="k">Them</span><span id="out" class="dim"></span></div>
+  <div class="row"><button id="open">Open saved calls</button></div>
+  <p id="keys" class="dim"></p>
+</main>
+
+<main id="live" hidden>
+  <p id="autoline" class="dim" hidden></p>
+  <section id="answer"><p class="dim">Listening.</p></section>
+  <div id="ask"><button id="b-answer">Answer</button><button id="b-next">Ask next</button><input id="q" placeholder="Type a question" autocomplete="off"></div>
+  <p id="meta" class="dim"></p>
+  <section id="log"></section>
+</main>
+<script src="ui.js"></script>
+</body>
+</html>

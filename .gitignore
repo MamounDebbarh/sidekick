@@ -1,0 +1,24 @@
+node_modules/
+*.log
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Models, benchmark audio, results
+models/
+*.gguf
+bench/audio/
+bench/out/
+
+# User data (normally in %USERPROFILE%/Sidekick) and test output
+data/
+calls/
+settings.json
+*.wav
+*.mp3
+*.m4a
+*.pdf
+*.docx
+.claude/settings.local.json
